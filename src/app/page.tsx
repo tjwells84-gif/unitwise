@@ -21,8 +21,10 @@ export default function Home() {
       {/* Header */}
       <header className="border-b">
         <div className="max-w-3xl mx-auto px-4 py-4 flex items-center justify-between">
-          <div className="text-xl font-semibold tracking-tight">UnitWise</div>
-          <div className="text-sm text-muted-foreground">True unit prices</div>
+          <div className="text-xl font-semibold tracking-tight">
+            True Unit Price
+          </div>
+          <div className="text-sm text-muted-foreground">Compare smarter</div>
         </div>
       </header>
 
@@ -43,7 +45,7 @@ export default function Home() {
               className="pl-10 h-12 text-base"
             />
           </div>
-          <Link href="/results">
+          <Link href="/results?category=Diapers">
             <Button size="lg" className="h-12 px-6">
               Search
             </Button>
@@ -58,7 +60,10 @@ export default function Home() {
         </p>
         <div className="flex flex-wrap justify-center gap-2">
           {categories.map((category) => (
-            <Link key={category} href="/results">
+            <Link
+              key={category}
+              href={`/results?category=${encodeURIComponent(category)}`}
+            >
               <Badge
                 variant="secondary"
                 className="px-4 py-2 text-sm cursor-pointer hover:bg-secondary/80"
